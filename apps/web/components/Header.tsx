@@ -16,7 +16,7 @@ const languages = [
   { code: 'fr', label: 'Français' },
 ] as const;
 
-const routeNames = ['', 'portfolio', 'about', 'prices', 'contact'] as const;
+const routeNames = ['', 'portfolio', 'about', 'contact'] as const;
 
 export function Header({ locale }: { locale: string }) {
   const c = t(locale);

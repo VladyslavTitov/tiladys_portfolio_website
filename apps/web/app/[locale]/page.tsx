@@ -22,6 +22,7 @@ import { t } from '@/lib/i18n';
 import { homePageCopy } from '@/lib/home-page-copy';
 
 const serviceIcons = [Globe2, Laptop, Store, Headphones, UsersRound];
+const serviceAnchors = ['websites', 'pc-laptop', 'google-business', 'business-it', 'personal-it'];
 const processIcons = [MessageSquareText, Search, ClipboardList, Wrench, ShieldCheck];
 
 const websiteSchema = {
@@ -58,7 +59,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h1>{c.hero}</h1>
           <p>{c.sub}</p>
           <div className="actions">
-            <Link className="primary" href={`/${locale}/prices`}>
+            <Link className="primary" href="#services-heading">
               {extra.viewServices} <ArrowRight aria-hidden="true" />
             </Link>
             <Link className="secondary secondary--light" href={`/${locale}/contact`}>
@@ -87,7 +88,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {c.home.services.map((service, index) => {
             const Icon = serviceIcons[index];
             return (
-              <article className="service-card" key={service.title}>
+              <article className="service-card" id={serviceAnchors[index]} key={service.title}>
                 <div className="service-card__icon"><Icon aria-hidden="true" /></div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
@@ -101,8 +102,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           })}
         </div>
 
-        <Link className="primary services-section__button" href={`/${locale}/prices`}>
-          {c.home.servicesButton} <ArrowRight aria-hidden="true" size={18} />
+        <Link className="primary services-section__button" href={`/${locale}/contact#contact-form`}>
+          {c.home.ctaPrimary} <ArrowRight aria-hidden="true" size={18} />
         </Link>
       </section>
 

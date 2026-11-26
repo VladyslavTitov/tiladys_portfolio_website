@@ -45,7 +45,7 @@ export function Footer({ locale }: { locale: string }) {
         <section className="footer-column">
           <h2>{c.footer.linksTitle}</h2>
           {c.nav.map((name: string, index: number) => {
-            const routes = ['', 'portfolio', 'about', 'prices', 'contact'];
+            const routes = ['', 'portfolio', 'about', 'contact'];
             const suffix = routes[index];
             return (
               <Link key={name} href={suffix ? `/${locale}/${suffix}` : `/${locale}`}>

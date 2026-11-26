@@ -43,17 +43,9 @@ npm run build
 
 The Contact page contains the visual hero, direct contact cards, validated message form, benefits section and final contact call-to-action. The form still posts to the protected control/API application; the update changes the presentation without replacing the existing message-storage workflow.
 
-### Prices
+### Admin price catalog
 
-The Prices page now provides:
-
-- category filters;
-- responsive desktop tables and mobile cards;
-- all service names, notes, section titles and subtitles in all six languages;
-- a **Get Help** action for every service that opens the localized Contact page and preselects that service;
-- a static catalog fallback if the control API is temporarily unavailable.
-
-All prices are edited from one spreadsheet-style screen at `apps/control/app/dashboard/prices`. Use the six language tabs, edit rows, add or remove services/sections, and choose **Save all changes**. The public page reads the saved database values immediately.
+All prices are edited from one spreadsheet-style screen at `apps/control/app/dashboard/prices`. Use the six language tabs, edit rows, add or remove services/sections, and choose **Save all changes**.
 
 ### Portfolio
 
@@ -76,7 +68,7 @@ Images are uploaded one at a time after project metadata is saved, which avoids 
 
 - Shared Header, Footer and Home-page copy: `apps/web/lib/i18n.ts`
 - Additional Home-page copy: `apps/web/lib/home-page-copy.ts`
-- Contact, Prices, Portfolio, project-detail and legal-page copy: `apps/web/lib/page-copy.ts`
+- Contact, Portfolio, project-detail and legal-page copy: `apps/web/lib/page-copy.ts`
 - About page only: `apps/web/content/about.json`
 - Complete price catalog seed: `packages/db/prisma/price-data.json`
 

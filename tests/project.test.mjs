@@ -110,13 +110,12 @@ test('non-Cyrillic price locales do not contain accidental Cyrillic source text'
   }
 });
 
-test('price page includes filters, responsive table and per-service Get Help link', () => {
-  const page = read('apps/web/components/PriceExplorer.tsx');
-  assert.match(page, /price-filter/);
-  assert.match(page, /sectionGroup/);
-  assert.match(page, /price-table/);
-  assert.match(page, /contact\?service=/);
-  assert.match(page, /price-help-button/);
+test('the public price page is absent from routes, navigation, redirects and the sitemap', () => {
+  assert.ok(!exists('apps/web/app/[locale]/prices/page.tsx'));
+  for (const file of [
+    'apps/web/app/[locale]/page.tsx', 'apps/web/app/sitemap.ts',
+    'apps/web/components/Header.tsx', 'apps/web/components/Footer.tsx', 'apps/web/next.config.ts',
+  ]) assert.doesNotMatch(read(file), /\bprices\b/);
 });
 
 test('admin price editor supports six translation tabs and one bulk save endpoint', () => {
@@ -221,11 +220,8 @@ test('production database migration and seed scripts are documented and availabl
 
 test('reference assets and all redesigned public routes are included', () => {
   for (const file of [
-    'apps/web/public/contact/hero-visual.webp',
-    'apps/web/public/prices/hero-visual.webp',
-    'apps/web/public/portfolio/hero-visual.webp',
+    'apps/web/public/hero/tiladys-hero.png',
     'apps/web/app/[locale]/contact/page.tsx',
-    'apps/web/app/[locale]/prices/page.tsx',
     'apps/web/app/[locale]/portfolio/page.tsx',
     'apps/web/app/[locale]/portfolio/[slug]/page.tsx',
   ]) assert.ok(exists(file), file);

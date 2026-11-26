@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { locales } from '@tiladys/shared';
 import { siteUrl } from '@/lib/seo';
 
-const routes = ['', 'portfolio', 'prices', 'about', 'contact'];
+const routes = ['', 'portfolio', 'about', 'contact'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.flatMap((route) => {

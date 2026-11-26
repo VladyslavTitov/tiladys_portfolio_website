@@ -32,10 +32,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     const locale = '/:locale(en|de|uk|ru|sk|fr)';
     return [
-      { source: `${locale}/services`, destination: '/:locale/prices', permanent: true },
-      { source: `${locale}/services/pc-laptop`, destination: '/:locale/prices#section-02', permanent: true },
-      { source: `${locale}/services/websites`, destination: '/:locale/prices#section-08', permanent: true },
-      { source: `${locale}/services/business-it`, destination: '/:locale/prices#section-07', permanent: true },
+      { source: `${locale}/services`, destination: '/:locale#services-heading', permanent: true },
+      { source: `${locale}/services/pc-laptop`, destination: '/:locale#pc-laptop', permanent: true },
+      { source: `${locale}/services/websites`, destination: '/:locale#websites', permanent: true },
+      { source: `${locale}/services/business-it`, destination: '/:locale#business-it', permanent: true },
     ];
   },
 
