@@ -81,7 +81,7 @@ export function PriceExplorer({ locale, sections }: { locale: string; sections: 
           {visible.length ? visible.map((section) => {
             const Icon = sectionIcons[(Number(section.number) - 1) % sectionIcons.length];
             return (
-              <section className="price-group" key={section.id ?? section.number}>
+              <section className="price-group" id={`section-${String(section.number).padStart(2, '0')}`} key={section.id ?? section.number}>
                 <header className="price-group__header">
                   <span className="price-group__icon"><Icon aria-hidden="true" /></span>
                   <div><h2>{localized(section.title, locale)}</h2><p>{localized(section.subtitle, locale)}</p></div>

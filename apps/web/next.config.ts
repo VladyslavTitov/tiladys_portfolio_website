@@ -29,6 +29,16 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
 
+  async redirects() {
+    const locale = '/:locale(en|de|uk|ru|sk|fr)';
+    return [
+      { source: `${locale}/services`, destination: '/:locale/prices', permanent: true },
+      { source: `${locale}/services/pc-laptop`, destination: '/:locale/prices#section-02', permanent: true },
+      { source: `${locale}/services/websites`, destination: '/:locale/prices#section-08', permanent: true },
+      { source: `${locale}/services/business-it`, destination: '/:locale/prices#section-07', permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {
