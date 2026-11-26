@@ -1,4 +1,4 @@
-import { localizedAlternates } from '@/lib/seo';
+import { localizedAlternates, siteName, siteUrl } from '@/lib/seo';
 import { pageSeo } from '@/lib/seo-copy';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,10 +24,24 @@ import { homePageCopy } from '@/lib/home-page-copy';
 const serviceIcons = [Globe2, Laptop, Store, Headphones, UsersRound];
 const processIcons = [MessageSquareText, Search, ClipboardList, Wrench, ShieldCheck];
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: `${siteUrl}/`,
+  name: siteName,
+  alternateName: 'TiLADYS',
+  publisher: { '@id': `${siteUrl}/#business` },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const c = t(locale);
-  return { ...pageSeo(locale, 'home'), alternates: localizedAlternates(locale, '') };
+  const { title, description } = pageSeo(locale, 'home');
+  return {
+    title: { absolute: `${siteName} | ${title}` },
+    description,
+    alternates: localizedAlternates(locale),
+  };
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -37,6 +51,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <Shell locale={locale}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       <section className="hero">
         <div>
           <span className="eyebrow">{extra.eyebrow}</span>
