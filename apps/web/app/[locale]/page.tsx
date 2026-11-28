@@ -31,7 +31,7 @@ const websiteSchema = {
   '@id': `${siteUrl}/#website`,
   url: `${siteUrl}/`,
   name: siteName,
-  alternateName: 'TiLADYS',
+  alternateName: ['TiLADYS', 'tiladys.com'],
   publisher: { '@id': `${siteUrl}/#business` },
 };
 
