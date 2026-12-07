@@ -26,14 +26,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const c = p(locale).contact;
-  const locationLabel: Record<string, string> = { en: 'NRW, Germany', de: 'NRW, Deutschland', uk: 'NRW, Німеччина', ru: 'NRW, Германия', sk: 'NRW, Nemecko', fr: 'NRW, Allemagne' };
+  const locationAddress = 'Kronenstraße 19, Mülheim an der Ruhr, Germany';
   const contacts = [
     { key: 'email', value: 'mail@tiladys.com', href: 'mailto:mail@tiladys.com', Icon: Mail, tone: 'blue' },
     { key: 'phone', value: '+49 163 7235608', href: 'tel:+491637235608', Icon: Phone, tone: 'blue' },
     { key: 'whatsapp', value: '+49 163 7235608', href: 'https://wa.me/491637235608', Icon: MessageCircleMore, tone: 'green' },
     { key: 'telegram', value: 't.me/tiladys_support', href: 'https://t.me/tiladys_support', Icon: Send, tone: 'sky' },
     { key: 'instagram', value: '@tiladys.de', href: 'https://www.instagram.com/tiladys.de', Icon: Instagram, tone: 'pink' },
-    { key: 'location', value: locationLabel[locale] ?? locationLabel.en, href: 'https://www.google.com/maps/search/?api=1&query=NRW%2C%20Deutschland', Icon: MapPin, tone: 'blue' },
+    { key: 'location', value: locationAddress, href: 'https://maps.app.goo.gl/n3r8DXRZoo6qktoV9', Icon: MapPin, tone: 'blue' },
   ] as const;
 
   return (
