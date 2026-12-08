@@ -9,12 +9,11 @@ import {
   MessageCircleMore,
   Phone,
 } from 'lucide-react';
-import { socialAccounts } from '@/lib/business';
+import { business, socialAccounts } from '@/lib/business';
 import { socialIcons } from '@/components/SocialLinks';
 import { Shell } from '@/components/Shell';
 import { ContactForm } from '@/components/ContactForm';
 import { PageHero } from '@/components/PageHero';
-import { t } from '@/lib/i18n';
 import { p } from '@/lib/page-copy';
 import { localizedMetadata } from '@/lib/seo';
 import { legacyServiceRedirects, serviceCopy, serviceDefinitions } from '@/lib/services';
@@ -35,7 +34,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     ...socialAccounts.map(({ key, handle, href, tone }) => ({ key, value: handle, href, tone, Icon: socialIcons[key] })),
     { key: 'email', value: 'contact@tiladys.com', href: 'mailto:contact@tiladys.com', Icon: Mail, tone: 'blue' },
     { key: 'phone', value: '+49 163 7235608', href: 'tel:+491637235608', Icon: Phone, tone: 'blue' },
-    { key: 'location', value: t(locale).footer.location, href: 'https://maps.app.goo.gl/ofUTFfRH1XZ8TV4Z6', Icon: MapPin, tone: 'blue' },
+    { key: 'location', value: business.address, href: 'https://maps.app.goo.gl/n3r8DXRZoo6qktoV9', Icon: MapPin, tone: 'blue' },
   ] as const;
 
   return (
