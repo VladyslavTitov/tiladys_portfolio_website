@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: { icon: [{ url: '/favicon.ico' }, { url: '/favicon-192.png', sizes: '192x192', type: 'image/png' }] },
   robots: isProductionDeployment() ? undefined : { index: false, follow: false },
   title: { default: 'TiLADYS — Websites, 3D Printing & PC Support', template: '%s | TiLADYS' },
   description: 'Websites, 3D printing, PC support and digital solutions in Mülheim an der Ruhr, NRW, Germany.',
