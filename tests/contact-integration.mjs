@@ -7,7 +7,6 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import argon2 from 'argon2';
-import sharp from 'sharp';
 
 const configured = process.env.RELEASE_TEST_DATABASE_URL;
 assert.ok(configured, 'RELEASE_TEST_DATABASE_URL must identify the disposable local recovery DB');
@@ -23,7 +22,7 @@ const marker = `synthetic-${randomUUID()}`;
 const email = `${marker}@example.test`;
 const password = randomBytes(24).toString('hex');
 const secretWord = randomBytes(24).toString('hex');
-const body = '<script>alert(1)</script> This is synthetic plain-text test content.';
+const body = '<strong>Literal markup</strong> This is synthetic plain-text test content.';
 const children = [];
 const output = [];
 const profile = await mkdtemp(join(tmpdir(), 'tiladys-contact-browser-'));
@@ -77,13 +76,12 @@ try {
   await browser.send('Runtime.enable'); await browser.send('Network.enable');
   await browser.navigate(`${web}/en/contact`);
   assert.equal(await browser.evaluate('!!document.querySelector("#contact-form")'), true);
-  const image = await sharp({ create: { width: 16, height: 16, channels: 3, background: '#336699' } }).png().toBuffer();
+  assert.equal(await browser.evaluate('!!document.querySelector("#contact-form input[type=file]")'), false);
   await browser.evaluate(`(() => {
     const form = document.querySelector('#contact-form');
     for (const [name,value] of Object.entries(${JSON.stringify({ name: marker, email, message: body })})) form.elements[name].value = value;
     form.elements.service.value = 'websites'; form.elements.service.dispatchEvent(new Event('change',{bubbles:true}));
     form.elements.consent.checked = true;
-    const files = new DataTransfer(); files.items.add(new File([new Uint8Array(${JSON.stringify([...image])})], '../../dangerous-name.png', {type:'image/png'})); form.elements.images.files = files.files;
     form.requestSubmit();
   })()`);
   await until(() => browser.evaluate('document.querySelector("[data-result]")?.dataset.result === "success"'), 'contact UI success');
@@ -91,12 +89,7 @@ try {
   const rows = await db.contactMessage.findMany({ where: { email }, include: { attachments: true } });
   assert.equal(rows.length, 1); inquiry = rows[0];
   assert.equal(inquiry.name, marker); assert.equal(inquiry.message, body); assert.equal(inquiry.locale, 'en'); assert.equal(inquiry.service, 'websites'); assert.equal(inquiry.status, 'UNREAD');
-  assert.equal(inquiry.attachments.length, 1);
-  const attachment = inquiry.attachments[0];
-  assert.equal(attachment.mimeType, 'image/webp'); assert.equal(attachment.filename, 'inquiry-image-1.webp');
-  assert.equal((await sharp(attachment.data).metadata()).format, 'webp');
-  const attachmentPath = `/api/admin/messages/${inquiry.id}/attachments/${attachment.id}`;
-  assert.equal((await fetch(`${control}${attachmentPath}`)).status, 401);
+  assert.equal(inquiry.attachments.length, 0);
   // Four remaining attempts in the same unknown-source window; no extra rows.
   const limited = await Promise.all(Array.from({ length: 5 }, async () => (await fetch(`${web}/api/contact`, {
     method: 'POST', headers: { origin: web, 'content-type': 'application/json' },
@@ -113,19 +106,18 @@ try {
   assert.ok(session?.httpOnly && session.secure && session.sameSite === 'Strict');
   await browser.navigate(`${control}/dashboard/messages`);
   assert.equal(await browser.evaluate(`document.body.textContent.includes(${JSON.stringify(marker)}) && document.body.textContent.includes(${JSON.stringify(body)})`), true);
-  assert.equal(await browser.evaluate(`fetch(${JSON.stringify(attachmentPath)}).then(r=>r.status)`), 200);
   const statusPath = `/api/admin/messages/${inquiry.id}/status`;
   assert.equal(await browser.evaluate(`fetch(${JSON.stringify(statusPath)}, {method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({status:'READ'})}).then(r=>r.status)`), 200);
   assert.equal((await db.contactMessage.findUniqueOrThrow({ where: { id: inquiry.id } })).status, 'READ');
   assert.equal((await fetch(`${control}${statusPath}`, { method: 'PATCH', headers: { origin: 'https://evil.example', cookie: `${session.name}=${session.value}`, 'content-type': 'application/json' }, body: JSON.stringify({ status: 'UNREAD' }) })).status, 403);
-  const failedReply = await browser.evaluate(`fetch('/api/admin/messages/${inquiry.id}/reply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reply:'Synthetic local reply; SMTP intentionally unavailable.'})}).then(r=>r.status)`);
+  const failedReply = await browser.evaluate(`fetch('/api/admin/messages/${inquiry.id}/reply',{method:'POST',headers:{'content-type':'application/json','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({reply:'Synthetic local reply; SMTP intentionally unavailable.',locale:'en'})}).then(r=>r.status)`);
   assert.equal(failedReply, 503); assert.equal((await db.contactMessage.findUniqueOrThrow({ where: { id: inquiry.id } })).status, 'READ');
   assert.ok(await db.contactRateLimit.count() > 0);
   assert.deepEqual(browser.errors, []);
   const logs = output.join('');
   for (const privateValue of [email, marker, body, password, secretWord, configured]) assert.equal(logs.includes(privateValue), false, 'No synthetic PII/secrets in server output');
   console.log('PASS: browser form → HTTP 201 once → one UNREAD database inquiry → normal admin login → escaped Messages rendering.');
-  console.log('PASS: processed private WebP, unauthenticated rejection, HttpOnly/Secure/Strict cookie, READ flow, foreign Origin rejection, SMTP failure leaves status unchanged, shared rate counter and no PII/secret logs.');
+  console.log('PASS: production upload gate, unauthenticated rejection, HttpOnly/Secure/Strict cookie, READ flow, foreign Origin rejection, SMTP failure leaves status unchanged, shared rate counter and no PII/secret logs.');
 } finally {
   browser?.socket.close();
   for (const child of children) child.kill('SIGTERM');
