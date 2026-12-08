@@ -170,14 +170,15 @@ test('service contact handoff, localized SEO and sitemap are wired', () => {
   const detail = read('apps/web/components/services/ServiceDetail.tsx');
   const seo = read('apps/web/lib/seo.ts');
   const sitemap = read('apps/web/app/sitemap.ts');
-  const layout = read('apps/web/app/layout.tsx');
+  const layout = read('apps/web/app/[locale]/layout.tsx');
   assert.match(detail, /contact\?service=\$\{service\.id\}/);
-  assert.match(contactPage, /contactServiceId/);
+  assert.match(contactPage, /ContactFormFromQuery/);
+  assert.match(read('apps/web/components/ContactFormFromQuery.tsx'), /contactContext\(query, serviceAliases\)/);
   assert.match(contactPage, /serviceCopy/);
   assert.match(seo, /x-default/);
   assert.match(seo, /canonical/);
   assert.match(sitemap, /serviceIds/);
-  assert.match(layout, /html lang=\{lang\}/);
+  assert.match(layout, /html lang=\{locale as Locale\}/);
 });
 
 test('admin price editor supports six translation tabs and one bulk save endpoint', () => {
