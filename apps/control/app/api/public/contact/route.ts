@@ -4,28 +4,40 @@ import { db } from '@tiladys/db';
 import { ipHash } from '@/lib/security';
 import { rateLimit } from '@/lib/rate-limit';
 
-function corsHeaders(req: NextRequest) {
+function allowedOrigins() {
+  if (process.env.VERCEL_ENV === 'production' || (!process.env.VERCEL_ENV && process.env.NODE_ENV === 'production')) {
+    return new Set(['https://tiladys.com', 'https://www.tiladys.com']);
+  }
   const configured = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-  const allowedOrigin = new URL(configured).origin;
+  return new Set([new URL(configured).origin]);
+}
+
+function corsHeaders(req: NextRequest) {
   const requestOrigin = req.headers.get('origin');
-  return {
-    'Access-Control-Allow-Origin': requestOrigin === allowedOrigin ? requestOrigin : allowedOrigin,
+  const headers: Record<string, string> = {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400',
+    'Access-Control-Max-Age': '600',
     Vary: 'Origin',
   };
+  if (requestOrigin && allowedOrigins().has(requestOrigin)) {
+    headers['Access-Control-Allow-Origin'] = requestOrigin;
+  }
+  return headers;
 }
 
 export async function OPTIONS(req: NextRequest) {
-  return new NextResponse(null, { status: 204, headers: corsHeaders(req) });
+  const origin = req.headers.get('origin');
+  return new NextResponse(null, {
+    status: origin && !allowedOrigins().has(origin) ? 403 : 204,
+    headers: corsHeaders(req),
+  });
 }
 
 export async function POST(req: NextRequest) {
   const headers = corsHeaders(req);
   const requestOrigin = req.headers.get('origin');
-  const allowedOrigin = new URL(process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').origin;
-  if (requestOrigin && requestOrigin !== allowedOrigin) {
+  if (requestOrigin && !allowedOrigins().has(requestOrigin)) {
     return NextResponse.json({ error: 'Origin not allowed' }, { status: 403, headers });
   }
 
