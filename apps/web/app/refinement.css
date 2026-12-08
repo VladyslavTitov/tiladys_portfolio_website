@@ -23,10 +23,6 @@
 .about-introduction h1, .service-detail-hero h1 { font-size: clamp(34px, 3.6vw, 52px); }
 .about-introduction p { font-size: 18px; }
 .about-introduction > img { width: 100%; max-height: 340px; }
-.about-location-photo { min-width: 0; margin: 0; }
-.about-location-photo img { display: block; }
-.about-location-photo figcaption { margin-top: 8px; color: #dbe4ee; font-size: 12px; }
-.about-location-photo a { color: inherit; text-decoration: underline; }
 :is(.portfolio-hero, .rebuild-contact-hero) .visual-page-hero__visual { aspect-ratio: 16 / 9; }
 
 .visual-page-hero__inner { width: 100%; padding: 0; gap: 32px; }
@@ -126,7 +122,7 @@
 .contact-benefits__grid h3 { font-size: 18px; }
 .contact-benefits__grid p { font-size: 15px; }
 .contact-benefits-section { margin-bottom: 24px; }
-.founder-profile { padding-top: 48px; padding-bottom: 32px; }
+.founder-profile { grid-template-columns: minmax(0, 1fr); padding-top: 48px; padding-bottom: 32px; }
 .founder-portrait img { object-position: center 30%; }
 .founder-details { padding-top: 32px; }
 .founder-languages dt { font-size: 17px; }

@@ -1,6 +1,5 @@
 import {contactFieldCopy} from '@/lib/contact-field-copy';
 import { organizationStructuredData, jsonLd } from '@/lib/business';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { FounderPortrait } from '@/components/FounderPortrait';
@@ -23,16 +22,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <section className="about-introduction section">
       <div><span className="eyebrow">TiLADYS · Mülheim an der Ruhr</span><h1>{data.hero.title}</h1><p>{data.hero.subtitle}</p>
         <Link className="primary" href={`/${locale}/contact`}>{data.contact}<ArrowRight aria-hidden="true" /></Link></div>
-      <figure className="about-location-photo">
-        <Image src="/illustrations/muelheim-stadthalle.webp" width={960} height={540} sizes="(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 520px, 440px" alt="Stadthalle Mülheim an der Ruhr" priority />
-        <figcaption>
-          <a href="https://commons.wikimedia.org/wiki/File:Mülheim_an_der_Ruhr_–_Stadthalle_-_panoramio.jpg">Edgar El · Wikimedia Commons</a>
-          {' · '}<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>{' · 16:9 crop'}
-        </figcaption>
-      </figure>
+      <FounderPortrait name={data.founderName} label={data.portraitLabel} priority />
     </section>
     <section className="section founder-profile" aria-labelledby="founder-title">
-      <FounderPortrait name={data.founderName} label={data.portraitLabel} />
       <div><span className="eyebrow">{data.founderTitle}</span><h2 id="founder-title">{data.founderName}</h2><p>{data.founderText}</p></div>
     </section>
     <section className="section founder-details">
