@@ -1,3 +1,4 @@
+import { publicProductCatalogueEnabled } from '@/lib/public-product-catalogue';
 import type { MetadataRoute } from 'next';
 import { locales } from '@tiladys/shared';
 import { publishedProductSitemap, productLocales } from '@/lib/public-products';
@@ -10,7 +11,8 @@ export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isProductionDeployment()) return [];
-  const routes = ['', 'services', ...serviceIds.map((id) => `services/${id}`), 'portfolio', 'products/framer', 'products/3d-models', 'about', 'contact'];
+  const routes = ['', 'services', ...serviceIds.map((id) => `services/${id}`), 'portfolio', 'about', 'contact'];
+  if (publicProductCatalogueEnabled) routes.push('products/framer', 'products/3d-models');
   let projects: Awaited<ReturnType<typeof publishedProjectSitemap>> = [];
   try { projects = await publishedProjectSitemap(); } catch { /* Keep static routes available during a database outage. */ }
   const projectEntries = projects.flatMap((project) => {
@@ -19,7 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return available.map((locale) => ({ url: `${siteUrl}/${locale}/${path}`, lastModified: project.updatedAt, alternates: { languages: localizedAlternates(locale, path, available).languages } }));
   });
   let products: Awaited<ReturnType<typeof publishedProductSitemap>> = [];
-  try { products = await publishedProductSitemap(); } catch { /* Keep static routes available during a database outage. */ }
+  if (publicProductCatalogueEnabled) {
+    try { products = await publishedProductSitemap(); } catch { /* Keep static routes available during a database outage. */ }
+  }
   const productEntries = products.flatMap((product) => {
     const available = productLocales(product);
     const path = `products/${product.slug}`;

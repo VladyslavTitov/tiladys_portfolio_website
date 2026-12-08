@@ -1,3 +1,4 @@
+import { publicProductCatalogueEnabled } from '@/lib/public-product-catalogue';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@tiladys/db';
 import { publicThumbnail } from '@/lib/public-thumbnail';
@@ -11,6 +12,7 @@ const headers = {
 };
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  if (!publicProductCatalogueEnabled) return new NextResponse('Not found', { status: 404, headers });
   try {
     const width = Number(req.nextUrl.searchParams.get('w') || 1200);
     if (!Number.isInteger(width) || width < 16 || width > 1920) {
