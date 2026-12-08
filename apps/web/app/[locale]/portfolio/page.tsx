@@ -25,7 +25,7 @@ export default async function PortfolioPage({ params, searchParams }: { params: 
 
   return (
     <Shell locale={locale}>
-      <PageHero kicker={c.kicker} title={c.title} accentLead={c.accentLead} accent={c.accent} text={c.intro} className="portfolio-hero" />
+      <PageHero kicker={c.kicker} title={c.title} accentLead={c.accentLead} accent={c.accent} text={c.intro} className="portfolio-hero" image="/illustrations/tiladys-biss-project-screenshot.webp" imageWidth={960} imageHeight={540} />
       <Suspense fallback={<section className="section" role="status" aria-busy="true"><p>{stateCopy.loading}</p></section>}>
         <PortfolioResults locale={locale} query={await searchParams} />
       </Suspense>

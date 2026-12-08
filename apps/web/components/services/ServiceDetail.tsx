@@ -24,7 +24,7 @@ export function ServiceDetail({ locale, service, sections }: { locale: string; s
           </div>
           {service.id==='pc-laptop'?<Link className="service-anchor" href="#pc-services">{common.examples}<ArrowRight aria-hidden="true" size={18} /></Link>:null}
         </div>
-        <ServiceVisual service={service} title={copy.title} priority />
+        <ServiceVisual service={service} title={copy.title} image={service.detailImage} priority />
       </section>
 
       <section className="section service-detail-content" id={service.id==='pc-laptop'?'pc-services':undefined}>

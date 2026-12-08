@@ -39,7 +39,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <Shell locale={locale}>
-      <PageHero className="rebuild-contact-hero" title={c.heroTitle} accent={c.heroAccent} text={c.heroText} image="/illustrations/g07-contact-workbench-800.webp" imageWidth={800} imageHeight={450} />
+      <PageHero className="rebuild-contact-hero" title={c.heroTitle} accent={c.heroAccent} text={c.heroText} image="/illustrations/contact-project-notes.webp" imageWidth={960} imageHeight={540} />
       <section className="section contact-page-grid">
         <div className="contact-channel-list">
           {contacts.map(({ key, value, href, Icon, tone }) => {
