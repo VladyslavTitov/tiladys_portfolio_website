@@ -34,7 +34,7 @@ export default async function ServicePage({ params, searchParams }: { params: Pr
     permanentRedirect(`/${locale}/services${replacement ? `/${replacement}` : ''}${query.size ? `?${query}` : ''}`);
   }
   if (!isServiceId(slug)) notFound();
-  const sections = await getPublicPrices();
+  const sections = slug === 'websites' || slug === 'pc-laptop' ? [] : await getPublicPrices();
   const service = serviceById[slug];
   const copy = serviceCopy(slug, locale);
   const common = ui(locale);
