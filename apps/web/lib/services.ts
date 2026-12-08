@@ -32,7 +32,7 @@ const label = (en: string, de: string, uk: string, ru: string, sk: string, fr: s
 
 export const serviceDefinitions: ServiceDefinition[] = [
   { id: '3d-printing', image: '', detailImage: '/illustrations/3d-printer-in-action.webp', priceRefs: [], related: ['websites', 'pc-laptop'] },
-  { id: 'pc-laptop', detailImage: '/illustrations/tiladys-pc-upgrade-workbench.webp', image: '/services/tiladys-service-pc-laptop.webp?v=20260920', priceRefs: [
+  { id: 'pc-laptop', detailImage: '/illustrations/tiladys-laptop-internals.webp', image: '/services/tiladys-service-pc-laptop.webp?v=20260920', priceRefs: [
     { code: 'B10', label: label('Software installation', 'Softwareinstallation', 'Встановлення програм', 'Установка программ', 'Inštalácia softvéru', 'Installation de logiciel') },
     { code: 'A02', label: label('Basic diagnostics', 'Basisdiagnose', 'Базова діагностика', 'Базовая диагностика', 'Základná diagnostika', 'Diagnostic de base') },
     { code: 'E01', label: label('Desktop cleaning', 'Desktop-PC-Reinigung', 'Чищення настільного ПК', 'Чистка настольного ПК', 'Čistenie stolného PC', 'Nettoyage PC fixe') },
